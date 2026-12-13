@@ -35,6 +35,11 @@ export default defineConfig({
     screenshot: "on",
     video: "off",
     testIdAttribute: "data-testid, id",
+    //actionTimeout: 0,
+    //navigationTimeout: 0,
+    /*expect: {
+      timeout: 0,
+    }*/
   },
 
   /* Configure projects for major browsers */

@@ -21,12 +21,15 @@ test("Verify single option selection from the dropdown", async ({ page }) => {
 
     const countOption: number = await options.count();
     expect(countOption).toBe(10);
+    await expect(options).toHaveCount(10);  //Web-first assertion for the count of options
+
 
     // 3: Let's verify a specific options is present or not:
     const optionsText: string[] = (await options.allTextContents()).map(text => text.trim());
     console.log(optionsText);
 
     expect(optionsText).toContain("Japan");
+    await expect(options.filter({ hasText: "Japan" })).toHaveCount(1);  //Web-first assertion for the presence of specific option
 
     // 4: Print all the options from the dropdown in the Text format (Not in Array format):
     for (const optionText of optionsText) {
