@@ -7,7 +7,7 @@ test("verify screenshot feature", async ({ page }) => {
   await page.screenshot({ path: "tests/demo.screenshots/homePage.png" });
 
   // Save the image with timestamp:
-  const timestamp = Date.now();
+  const timestamp: number = Date.now();
   await page.screenshot({
     path: "tests/demo.screenshots/homePage" + timestamp + ".png",
   });
