@@ -1,22 +1,26 @@
-[{
-    "objectname":"DataSet1",
-    "email":"laura.taylor1234@example.com",
-    "password":"test123",
-    "status":"valid"
-},{
-    "objectname":"DataSet2",
-    "email":"invalidUser@example.com",
-    "password":"password2",
-    "status":"invalid"
-},{
-    "objectname":"DataSet3",
-    "email":"validUser@example.com",
-    "password":"password3",
-    "status":"invalid"
-},{
-    "objectname":"DataSet4",
-    "email":"",
-    "password":"",
-    "status":"invalid"
-}
+[
+    {
+        "objectname": "DataSet1",
+        "email": "laura.taylor1234@example.com",
+        "password": "test123",
+        "status": "valid"
+    },
+    {
+        "objectname": "DataSet2",
+        "email": "invalidUser@example.com",
+        "password": "password2",
+        "status": "invalid"
+    },
+    {
+        "objectname": "DataSet3",
+        "email": "validUser@example.com",
+        "password": "password3",
+        "status": "invalid"
+    },
+    {
+        "objectname": "DataSet4",
+        "email": "",
+        "password": "",
+        "status": "invalid"
+    }
 ]

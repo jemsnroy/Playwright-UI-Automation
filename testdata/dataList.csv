@@ -1,0 +1,5 @@
+objectname,email,password,status
+DataSet1,laura.taylor1234@example.com,test123,valid
+DataSet2,invalidUser@example.com,password2,invalid
+DataSet3,validUser@example.com,password3,invalid
+DataSet4,,,invalid
