@@ -6,21 +6,29 @@ import dataList from "../testdata/dataList.json";
 test.describe("Login Tests", () => {
 
     // WAY1: Using for...of loop for parameterization
-      for (const { objectname, email, password, status } of dataList) {
-          test(`login with ${objectname} - ${email} and ${status}`, async ({ page }) => {
-              await loginToDemoApp(email, password, status, page);
-          })
-      }
+    for (const { objectname, email, password, status } of dataList) {
+        test(`login with ${objectname} - ${email} and ${status}`, async ({ page }) => {
+            await loginToDemoApp(email, password, status, page);
+        })
+    }
 
     // WAY2: Using forEach loop for parameterization
 
-   /* dataList.forEach(({ objectname, email, password, status }) => {
-        test(`login with ${email} and ${status}`, async ({ page }) => {
-            await loginToDemoApp(email, password, status, page);
-        });
-    });*/
+    /* dataList.forEach(({ objectname, email, password, status }) => {
+         test(`login with ${email} and ${status}`, async ({ page }) => {
+             await loginToDemoApp(email, password, status, page);
+         });
+     });*/
 });
 
+/*Reading a specific file for specific object*/
+import {getTestDataFromJSON} from '../utils/readerJSON'
+
+const testData = getTestDataFromJSON("dataList.json",'DataSet1')
+
+test.only(`login with ${testData.objectname} - ${testData.email} and ${testData.status}`, async ({ page }) => {
+    await loginToDemoApp(testData.email, testData.password, testData.status, page);
+})
 
 async function loginToDemoApp(email: string, password: string, status: string, page: Page) {
 
