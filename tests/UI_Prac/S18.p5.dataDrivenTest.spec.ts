@@ -1,7 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
-import { getTestDataFromCSV } from '../utils/readers/readerCSV.util'; // Import the function to read test data from CSV
-
-const testData = getTestDataFromCSV('dataList.csv','DataSet2');
+import { getTestDataFromXLSX } from '../../utils/readers/readerXLSX.util';
+    
+const testData = getTestDataFromXLSX('dataList.xlsx','LOWER_ENV', 'DataSet3');
 
     test(`login with ${testData.email} and ${testData.status}`, async ({ page }) => {
         await loginToDemoApp(testData.email, testData.password, testData.status, page);

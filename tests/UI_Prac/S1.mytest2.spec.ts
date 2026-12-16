@@ -1,7 +1,20 @@
 import { test, expect } from '@playwright/test';
+import { setAllureMetadata } from '../../utils/reporter/allureMetadata.util';
+
 
 test("validate url", async ({ page }) => { 
     
+await setAllureMetadata({
+    epic: 'Web Application',
+    feature: 'Page Navigation',
+    story: 'Validate Home Page URL',
+    severity: 'normal',
+    tags: ['Smoke', 'Regression'],
+    owner: 'QA Automation',
+    description:
+      'Verify that the application home page displays the expected url.'
+  });
+
     await page.goto("https://www.automationexercise.com/");
     
    let url : string =await page.url();
