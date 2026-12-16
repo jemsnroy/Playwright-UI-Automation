@@ -7,6 +7,4 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 # Ignore generated execution reports
-/execution-reports/*
-# Track only the placeholder file
-!/execution-reports/.gitkeep
+/execution-reports/
