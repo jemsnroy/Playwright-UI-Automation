@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-import { getTestDataFromXLSX } from '../utils/readerXLSX'; // Import the function to read test data from CSV
+import { getTestDataFromXLSX } from '../utils/readers/readerXLSX.util'; // Import the function to read test data from CSV
 
 const testData = getTestDataFromXLSX('dataList.xlsx','LOWER_ENV', 'DataSet3');
 

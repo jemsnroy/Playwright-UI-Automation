@@ -1,5 +1,7 @@
 /// <reference types="node" />
 import { defineConfig, devices } from "@playwright/test";
+import path from 'path';
+import { cleanupOldReports } from './utils/reporter/reportCleanup.util';
 
 /**
  * Read environment variables from file.
@@ -9,6 +11,47 @@ import { defineConfig, devices } from "@playwright/test";
 // import path from 'path';
 // dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+
+// Generate one execution timestamp per Playwright run
+if (!process.env.PLAYWRIGHT_EXECUTION_TIMESTAMP) {
+  const executionDate = new Date();
+
+  const date = [
+    executionDate.getFullYear(),
+    String(executionDate.getMonth() + 1).padStart(2, '0'),
+    String(executionDate.getDate()).padStart(2, '0')
+  ].join('-');
+
+  const time = [
+    String(executionDate.getHours()).padStart(2, '0'),
+    String(executionDate.getMinutes()).padStart(2, '0'),
+    String(executionDate.getSeconds()).padStart(2, '0'),
+    String(executionDate.getMilliseconds()).padStart(3, '0')
+  ].join('-');
+
+  process.env.PLAYWRIGHT_EXECUTION_TIMESTAMP =
+    path.join(date, time);
+}
+
+// Generate dynamic report directory
+const reportPath = path.join(
+  process.cwd(),
+  'execution-reports',
+  process.env.PLAYWRIGHT_EXECUTION_TIMESTAMP
+);
+
+// Root directory for historical reports
+const reportsDirectory = path.join(
+  process.cwd(),
+  'execution-reports'
+);
+
+// Automatically delete reports older than 7 days
+cleanupOldReports(reportsDirectory, {
+  retentionDays: 7,
+  currentReportPath: reportPath,
+  dryRun: false //Important: With dryRun: true, no folders should be deleted.
+});
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -23,7 +66,37 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 2,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: "html",
+  reporter: [
+    // 1. Console reporter
+    ['list', {
+      printSteps: false
+    }],
+
+    // 2. Playwright HTML reporter
+    [
+      'html',
+      {
+        open: 'never', //open, always, never, or on-failure
+        outputFolder: path.join(reportPath, 'playwright-report'),
+        title: 'Enterprise Automation Test Report'
+      }
+    ],
+    // 3. Allure results reporter
+    [
+      'allure-playwright',
+      {
+        resultsDir: path.join(reportPath, 'allure-results')
+      }
+    ],
+    // 4. Automatic Allure HTML generator
+    [
+      './utils/reporter/allureHtmlReporter.util.ts',
+      {
+        reportPath
+      }
+    ]
+  ],
+  outputDir: path.join(reportPath, 'test-results'),
 
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
@@ -31,8 +104,8 @@ export default defineConfig({
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "off",
-    screenshot: "on",
+    trace: "on",
+    screenshot: { mode: "on", fullPage: true },
     video: "off",
     testIdAttribute: "data-testid, id",
     //actionTimeout: 0,
