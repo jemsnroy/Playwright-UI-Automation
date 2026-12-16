@@ -1,5 +1,5 @@
 import { test, expect, Page } from "@playwright/test";
-import dataList from "../testdata/dataList.json";
+import dataList from "../../testdata/dataList.json";
 
 //Reading the data from dataList.json for data-driven testing:
 
