@@ -29,7 +29,7 @@ test('verify browser concept', async ({ browser }) => {
 
 // chromium, firefox, webkit - Support
 
-test('verify personlize browser', async () => {
+test('verify personlize browser', async () => {                                                                    
     const browser: Browser = await chromium.launch();
 
     const brContext: BrowserContext = await browser.newContext();
