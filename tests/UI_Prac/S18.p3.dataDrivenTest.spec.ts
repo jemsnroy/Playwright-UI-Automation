@@ -22,7 +22,7 @@ test.describe("Login Tests", () => {
 });
 
 /*Reading a specific file for specific object*/
-import {getTestDataFromJSON} from '../utils/readers/readerJSON.util'
+import {getTestDataFromJSON} from '../../utils/readers/readerJSON.util'
 
 const testData = getTestDataFromJSON("dataList.json",'DataSet1')
 
